@@ -132,7 +132,10 @@ code{background:#eef3ff;padding:.12rem .4rem;border-radius:6px;word-break:break-
 .demo.reveal{animation:none}
 .demo.reveal.in{animation:up .9s .2s both}
 .demo-bar{height:40px;background:#eef2f9;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:.8rem;color:#55637a;font-weight:600}
-.demo-bar i{width:11px;height:11px;border-radius:50%;background:#cfd8e8;display:block}
+.demo-bar i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 -1px 1px rgba(0,0,0,.18)}
+.demo-bar i:nth-child(1){background:#ff5f57}
+.demo-bar i:nth-child(2){background:#febc2e}
+.demo-bar i:nth-child(3){background:#28c840}
 .demo-bar span{margin-left:12px}
 .demo video{display:block;width:100%;height:auto;background:#0c172d}
 .demo:hover video{filter:saturate(1.08)}
