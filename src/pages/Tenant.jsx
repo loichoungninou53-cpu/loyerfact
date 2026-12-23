@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Receipt, Wallet, CheckCircle2, Clock, ShieldCheck, Download } from 'lucide-react';
+import { Receipt, Wallet, Clock, ShieldCheck, Phone } from 'lucide-react';
 import { fcfa, monthLabel, dateLabel, computeTenant } from '../lib/format.js';
 
 const TYPE_LABEL = { loyer: 'Loyer', caution: 'Caution reçue', remboursement_caution: 'Restitution de caution' };
@@ -55,6 +55,13 @@ export default function Tenant() {
             <p className="muted">{data.tenant.property} · {data.owner.address}</p>
           </div>
         </section>
+
+        {data.owner.phone && (
+          <a className="contact-card" href={`tel:${data.owner.phone.replace(/\s+/g, '')}`}>
+            <span className="feature-ico"><Phone size={22} strokeWidth={2.1} /></span>
+            <span><strong>Contacter le propriétaire</strong><small>{data.owner.phone}</small></span>
+          </a>
+        )}
 
         <section className="kpis">
           <div className="kpi"><span>Loyer mensuel</span><strong>{fcfa(data.tenant.monthlyRent)}</strong></div>

@@ -2,18 +2,34 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight, Receipt, PenLine, Calculator, ShieldCheck, Share2, Smartphone, WifiOff,
-  MapPin, Navigation, Building2, Landmark, Clock, Wallet,
+  MapPin, Navigation, Building2, Landmark, Clock, Wallet, UserPlus, Banknote,
 } from 'lucide-react';
 
 const MAP_EMBED = 'https://www.google.com/maps?q=CEG+Agassa+Godomey+B%C3%A9nin&output=embed';
 const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=CEG+Agassa+Godomey+B%C3%A9nin';
 
+// Prépare les icônes SVG : chaque tracé se dessine quand la section entre dans l'écran.
+function prepIcons(el) {
+  el.querySelectorAll('svg').forEach((svg) => {
+    svg.classList.add('ico-anim');
+    svg.querySelectorAll('path,rect,circle,line,polyline,polygon').forEach((p, i) => {
+      p.setAttribute('pathLength', '1');
+      p.style.transitionDelay = `${0.12 + i * 0.1}s`;
+    });
+  });
+}
+
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        prepIcons(e.target);
+        requestAnimationFrame(() => e.target.classList.add('in'));
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
@@ -40,9 +56,9 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: '01', title: 'Ajoutez vos locataires', text: 'Nom, logement, loyer, caution et mois de début du bail.' },
-  { n: '02', title: 'Enregistrez les versements', text: 'Loyer, caution ou restitution : le solde se recalcule seul.' },
-  { n: '03', title: 'Partagez le dossier', text: 'Envoyez le lien personnel au locataire. Il consulte son historique.' },
+  { n: '01', icon: UserPlus, title: 'Ajoutez vos locataires', text: 'Nom, téléphone, logement, loyer, caution et mois de début du bail.' },
+  { n: '02', icon: Banknote, title: 'Enregistrez les versements', text: 'Loyer, caution ou restitution : le solde se recalcule seul.' },
+  { n: '03', icon: Share2, title: 'Partagez le dossier', text: 'Envoyez le lien personnel au locataire. Il consulte son historique.' },
 ];
 
 export default function Landing() {
@@ -83,11 +99,10 @@ export default function Landing() {
             <Link to="/espace" className="btn btn-dark">Ouvrir mon espace <span className="btn-ico"><ArrowUpRight size={16} /></span></Link>
             <a href="#acces" className="btn-plain">J'ai un lien locataire</a>
           </div>
-          <div className="hero-card float">
-            <div className="hc-row"><span className="hc-dot ok" /> Quittance numérotée <em>PDF prêt</em></div>
-            <div className="hc-row"><span className="hc-dot" /> Caution suivie <strong>automatique</strong></div>
-            <div className="hc-row"><span className="hc-dot warn" /> Impayés calculés <strong>automatique</strong></div>
-          </div>
+          <figure className="demo reveal">
+            <div className="demo-bar"><i /><i /><i /><span>Démo · LoyerFact</span></div>
+            <video src="/video/loyerfact-demo.mp4" poster="/video/poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Démonstration de LoyerFact" />
+          </figure>
         </div>
         <div className="hero-word" aria-hidden>LOYERFACT</div>
       </section>
@@ -126,6 +141,7 @@ export default function Landing() {
           {STEPS.map((s, i) => (
             <div key={s.n} className="step reveal" style={{ transitionDelay: `${i * 120}ms` }}>
               <span className="step-n">{s.n}</span>
+              <span className="feature-ico"><s.icon size={22} strokeWidth={2.1} /></span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </div>

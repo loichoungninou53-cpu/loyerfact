@@ -8,6 +8,7 @@ export function emptyDb() {
     owner: {
       name: 'HOUNGNINOU JEAN',
       address: 'Agassa, Godomey (en face du CEG Agassa), Abomey-Calavi, Bénin',
+      phone: '', // numéro du propriétaire (affiché sur les PDF et l'espace locataire)
       pinHash: null,
       pinSalt: null,
       signature: null, // image PNG (data URL) dessinée une seule fois, réutilisée partout

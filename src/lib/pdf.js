@@ -27,6 +27,7 @@ function header(doc, owner, title) {
   doc.setFontSize(9.5);
   doc.setTextColor(...MUTED);
   doc.text(owner.address || '', 20, 41);
+  if (owner.phone) doc.text(`Tél. ${owner.phone}`, 20, 46);
   doc.setTextColor(...BLUE);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);

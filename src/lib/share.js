@@ -5,7 +5,7 @@ import { computeTenant } from './format.js';
 export function buildSnapshot(owner, tenant, payments) {
   const computed = computeTenant(tenant, payments);
   return {
-    owner: { name: owner.name, address: owner.address },
+    owner: { name: owner.name, address: owner.address, phone: owner.phone || '' },
     tenant: { name: tenant.name, property: tenant.property, monthlyRent: tenant.monthlyRent, deposit: tenant.deposit, startMonth: tenant.startMonth },
     payments: payments
       .filter((p) => p.tenantId === tenant.id)

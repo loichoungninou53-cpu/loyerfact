@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Receipt, Home, PenLine, Lock, Plus, ArrowLeft, Download, Share2, Copy, Check, Trash2, Pencil, UserPlus, Banknote, Wallet,
+  Receipt, Home, PenLine, Lock, Plus, ArrowLeft, Download, Share2, Copy, Check, Trash2, Pencil, UserPlus, Banknote, Wallet, Settings, Phone,
 } from 'lucide-react';
 import { loadDb, saveDb, uid, randomToken, sha256, nextReceiptNo } from '../lib/store.js';
 import { fcfa, currentYM, todayISO, monthLabel, dateLabel, computeTenant } from '../lib/format.js';
@@ -20,7 +20,7 @@ const TYPE_LABEL = { loyer: 'Loyer', caution: 'Caution', remboursement_caution: 
 export default function Owner() {
   const [db, setDb] = useState(null);
   const [unlocked, setUnlocked] = useState(false);
-  const [tab, setTab] = useState('home'); // home | sign
+  const [tab, setTab] = useState('home'); // home | sign | settings
   const [openId, setOpenId] = useState(null);
   const [toast, setToast] = useState('');
 
@@ -51,6 +51,7 @@ export default function Owner() {
         <nav className="tabs">
           <button className={tab === 'home' && !openTenant ? 'tab on' : 'tab'} onClick={() => { setTab('home'); setOpenId(null); }}><Home size={16} /> Accueil</button>
           <button className={tab === 'sign' ? 'tab on' : 'tab'} onClick={() => setTab('sign')}><PenLine size={16} /> Ma signature</button>
+          <button className={tab === 'settings' ? 'tab on' : 'tab'} onClick={() => { setTab('settings'); setOpenId(null); }}><Settings size={16} /> Réglages</button>
         </nav>
         <button className="lock" onClick={() => setUnlocked(false)} title="Verrouiller"><Lock size={16} /> Verrouiller</button>
       </header>
@@ -60,6 +61,10 @@ export default function Owner() {
 
         {tab === 'sign' && (
           <SignatureScreen db={db} update={update} onSaved={() => flash('Signature enregistrée. Elle apparaîtra sur vos PDF.')} />
+        )}
+
+        {tab === 'settings' && (
+          <SettingsScreen db={db} update={update} flash={flash} />
         )}
 
         {tab === 'home' && !openTenant && (
@@ -238,6 +243,73 @@ function SignatureScreen({ db, update, onSaved }) {
         {db.owner.signature && !changed && <span className="badge ok">Signature enregistrée</span>}
       </div>
     </section>
+  );
+}
+
+// ---------- Réglages : numéros du propriétaire et des locataires ----------
+export function cleanPhone(v) {
+  return String(v || '').replace(/[^\d+ ]/g, '').replace(/\s+/g, ' ').trim();
+}
+function validPhone(v) {
+  return !v || v.replace(/\D/g, '').length >= 8;
+}
+
+function SettingsScreen({ db, update, flash }) {
+  const [owner, setOwner] = useState({ name: db.owner.name || '', address: db.owner.address || '', phone: db.owner.phone || '' });
+  const [phones, setPhones] = useState(() => Object.fromEntries(db.tenants.map((t) => [t.id, t.phone || ''])));
+  const [error, setError] = useState('');
+
+  async function save(e) {
+    e.preventDefault();
+    setError('');
+    const all = [owner.phone, ...Object.values(phones)];
+    if (all.some((v) => !validPhone(cleanPhone(v)))) return setError('Un numéro doit contenir au moins 8 chiffres.');
+    await update((d) => {
+      d.owner.name = owner.name.trim() || d.owner.name;
+      d.owner.address = owner.address.trim();
+      d.owner.phone = cleanPhone(owner.phone);
+      d.tenants.forEach((t) => { if (phones[t.id] !== undefined) t.phone = cleanPhone(phones[t.id]); });
+    });
+    flash('Réglages enregistrés. Les nouveaux PDF et le lien locataire affichent ces numéros.');
+  }
+
+  return (
+    <form className="settings" onSubmit={save}>
+      <section className="card">
+        <p className="eyebrow">Propriétaire</p>
+        <h1>Mes coordonnées</h1>
+        <p className="muted">Ces informations apparaissent en haut de chaque quittance et sur l'espace locataire.</p>
+        <div className="form-grid mt">
+          <label>Nom<input value={owner.name} onChange={(e) => setOwner({ ...owner, name: e.target.value })} /></label>
+          <label>Téléphone<span className="input-ico"><Phone size={16} /><input type="tel" inputMode="tel" placeholder="+229 97 00 00 00" value={owner.phone} onChange={(e) => setOwner({ ...owner, phone: e.target.value })} /></span></label>
+          <label className="span-2">Adresse de la maison<input value={owner.address} onChange={(e) => setOwner({ ...owner, address: e.target.value })} /></label>
+        </div>
+      </section>
+
+      <section className="card">
+        <p className="eyebrow">Locataires</p>
+        <h2>Numéros de téléphone</h2>
+        <p className="muted">Modifiez le numéro de chaque locataire. Le numéro reste visible dans sa fiche.</p>
+        {db.tenants.length === 0 && <p className="muted mt">Aucun locataire pour le moment. Ajoutez-en depuis l'accueil.</p>}
+        <div className="phone-list">
+          {db.tenants.map((t) => (
+            <div key={t.id} className="phone-row">
+              <div>
+                <strong>{t.name}</strong>
+                <div className="muted small">{t.property}</div>
+              </div>
+              <span className="input-ico"><Phone size={16} /><input type="tel" inputMode="tel" placeholder="Numéro" value={phones[t.id] ?? ''} onChange={(e) => setPhones({ ...phones, [t.id]: e.target.value })} /></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {error && <p className="error">{error}</p>}
+      <div className="row-between">
+        <p className="muted small">Les numéros sont enregistrés sur cet appareil.</p>
+        <button className="btn btn-dark" type="submit"><Check size={16} /> Enregistrer les réglages</button>
+      </div>
+    </form>
   );
 }
 
