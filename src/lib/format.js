@@ -39,7 +39,8 @@ export function computeTenant(tenant, payments) {
   const mine = payments.filter((p) => p.tenantId === tenant.id);
   const sum = (arr) => arr.reduce((s, p) => s + Number(p.amount || 0), 0);
   const ym = currentYM();
-  const monthsDue = tenant.startMonth && ym >= tenant.startMonth ? monthsBetween(tenant.startMonth, ym) : 0;
+  const validStart = /^\d{4}-(0[1-9]|1[0-2])$/.test(tenant.startMonth || '') && tenant.startMonth <= ym;
+  const monthsDue = validStart ? monthsBetween(tenant.startMonth, ym) : 0;
   const rentDue = monthsDue * Number(tenant.monthlyRent || 0);
   const rentPaid = sum(mine.filter((p) => p.type === 'loyer'));
   const cautionPaid = sum(mine.filter((p) => p.type === 'caution'));

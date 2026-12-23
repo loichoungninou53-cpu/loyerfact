@@ -84,9 +84,9 @@ export default function Landing() {
             <a href="#acces" className="btn-plain">J'ai un lien locataire</a>
           </div>
           <div className="hero-card float">
-            <div className="hc-row"><span className="hc-dot ok" /> Quittance <strong>QL-2026-0001</strong> <em>PDF prêt</em></div>
-            <div className="hc-row"><span className="hc-dot" /> Caution encaissée <strong>100 000 FCFA</strong></div>
-            <div className="hc-row"><span className="hc-dot warn" /> Impayé calculé <strong>automatique</strong></div>
+            <div className="hc-row"><span className="hc-dot ok" /> Quittance numérotée <em>PDF prêt</em></div>
+            <div className="hc-row"><span className="hc-dot" /> Caution suivie <strong>automatique</strong></div>
+            <div className="hc-row"><span className="hc-dot warn" /> Impayés calculés <strong>automatique</strong></div>
           </div>
         </div>
         <div className="hero-word" aria-hidden>LOYERFACT</div>
