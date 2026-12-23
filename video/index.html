@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Manrope";font-weight:700;src:url(assets/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:800;src:url(assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;src:url(assets/fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+:root{--ink:#0c172d;--ink2:#14213b;--blue:#205be8;--blue2:#4c86ff;--muted:#6a788f;--bg:#f6f8fc;--line:#e5eaf1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c172d}
+body{font-family:"DM Sans",sans-serif;color:#fff}
+h1,h2,.display{font-family:"Manrope",sans-serif;letter-spacing:-.04em}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0c172d}
+.clip{position:absolute;inset:0}
+.abs{position:absolute}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(120,160,255,.22) 1.2px,transparent 1.3px);background-size:38px 38px;opacity:.5}
+.light{background:var(--bg);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:16px 26px;font:600 30px "DM Sans",sans-serif}
+.browser{position:absolute;background:#fff;border-radius:22px;box-shadow:0 60px 120px -40px rgba(0,0,0,.6);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.bar{height:46px;background:#eef2f9;display:flex;align-items:center;gap:10px;padding:0 20px}
+.bar i{width:14px;height:14px;border-radius:50%;background:#cfd8e8;display:block}
+.bar b{margin-left:24px;height:34px;flex:1;max-width:760px;background:#fff;border-radius:8px;font:400 24px "DM Sans";color:#55637a;line-height:34px;padding-left:16px}
+.browser img{display:block;width:100%;height:auto}
+.card{position:absolute;width:400px;height:500px;background:#fff;border-radius:28px;color:var(--ink);padding:44px 38px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+.card .badge{width:112px;height:112px;border-radius:30px;background:linear-gradient(135deg,#e8f0ff,#d6e4ff);color:var(--blue);display:grid;place-items:center}
+.card .badge svg{width:60px;height:60px}
+.card h3{font:800 38px/1.1 "Manrope",sans-serif;letter-spacing:-.03em;margin-top:34px}
+.card p{font:400 28px/1.4 "DM Sans",sans-serif;color:var(--muted);margin-top:16px}
+.caption{position:absolute;left:120px;bottom:80px;font:800 56px "Manrope",sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.caption small{display:block;font:400 30px "DM Sans",sans-serif;color:#b9cdf5;margin-top:10px;letter-spacing:0}
+.phone{position:absolute;width:430px;height:900px;border-radius:64px;background:#0b1222;padding:22px;box-shadow:0 60px 120px -40px rgba(0,0,0,.7)}
+.phone .screen{width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ring{position:absolute;width:120px;height:120px;border-radius:50%;border:4px solid #7fb0ff;transform:translate(-50%,-50%)}
+.label{position:absolute;background:#fff;color:var(--ink);border-radius:18px;padding:18px 26px;font:700 30px "Manrope",sans-serif;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.label .ico{color:var(--blue);width:36px;height:36px}
+.word{display:inline-block}
+.drawn{stroke-dasharray:1000;stroke-dashoffset:1000}
+.mark{width:150px;height:150px;border-radius:40px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;box-shadow:0 30px 60px -20px rgba(76,134,255,.7)}
+.mark svg{width:84px;height:84px;color:#fff;stroke-width:2.2}
+</style>
+</head>
+<body>
+<audio id="bed" src="assets/ambient.mp3" data-start="0" data-duration="47" data-volume="0.5" data-track-index="9"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="47" data-width="1920" data-height="1080">
+
+  <!-- S1 : générique -->
+  <div class="clip" id="scene1" data-start="0" data-duration="4.4" data-track-index="0">
+    <div class="glow" style="width:900px;height:700px;background:#205be8;left:-200px;top:-200px"></div>
+    <div class="glow" style="width:800px;height:600px;background:#4c86ff;right:-200px;bottom:-200px;opacity:.35"></div>
+    <div class="grid"></div>
+    <div class="abs" id="s1mark" style="left:860px;top:300px"><div class="mark"><span class="ic-draw" data-draw><svg
+  class="lucide lucide-receipt"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg></span></div></div>
+    <div class="abs display" id="s1word" style="left:0;right:0;top:500px;text-align:center;font:800 150px/1 'Manrope';letter-spacing:-.05em">Loyer<span style="color:#7fb0ff">Fact</span></div>
+    <div class="abs" id="s1tag" style="left:0;right:0;top:700px;text-align:center;font:400 40px 'DM Sans';color:#b9cdf5">Quittances, cautions et historique, sans papier.</div>
+  </div>
+
+  <!-- S2 : accroche -->
+  <div class="clip" id="scene2" data-start="4.4" data-duration="4.8" data-track-index="0">
+    <div class="grid"></div>
+    <div class="glow" style="width:800px;height:500px;background:#205be8;left:560px;top:260px;opacity:.4"></div>
+    <div class="abs" id="s2a" style="left:0;right:0;top:300px;text-align:center;font:800 118px/1.05 'Manrope';letter-spacing:-.05em">Fini les cahiers.</div>
+    <div class="abs" id="s2b" style="left:0;right:0;top:470px;text-align:center;font:800 118px/1.05 'Manrope';letter-spacing:-.05em;color:#7fb0ff">Place aux chiffres justes.</div>
+    <div class="abs chip" id="c1" style="left:250px;top:780px"><svg
+  class="lucide lucide-calculator"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" />
+</svg> Calculs automatiques</div>
+    <div class="abs chip" id="c2" style="left:720px;top:780px"><svg
+  class="lucide lucide-receipt"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg> Quittances PDF</div>
+    <div class="abs chip" id="c3" style="left:1180px;top:780px"><svg
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h9" />
+  <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+</svg> Signature unique</div>
+  </div>
+
+  <!-- S3 : interface réelle, accueil -->
+  <div class="clip" id="scene3" data-start="9.2" data-duration="5" data-track-index="0">
+    <div class="grid"></div>
+    <div class="glow" style="width:900px;height:600px;background:#205be8;left:510px;top:200px;opacity:.35"></div>
+    <div class="browser" id="s3b" style="left:260px;top:90px;width:1400px;height:800px">
+      <div class="bar"><i></i><i></i><i></i><b data-layout-ignore>loyerfact.netlify.app</b></div>
+      <img src="assets/ui/01-landing-hero.png" style="width:1400px;height:754px;object-fit:cover;object-position:top" />
+    </div>
+    <div class="caption" id="s3c" style="left:120px;bottom:40px;font-size:50px">Votre espace, <span style="color:#7fb0ff">en un coup d'œil.</span></div>
+  </div>
+
+  <!-- S4 : bénéfices -->
+  <div class="clip" id="scene4" data-start="14.2" data-duration="7.2" data-track-index="0">
+    <div class="grid"></div>
+    <div class="abs display" style="left:0;right:0;top:110px;text-align:center;font:800 84px 'Manrope';letter-spacing:-.04em">Ce que LoyerFact fait <span style="color:#7fb0ff">pour vous</span></div>
+    <div class="card" id="k1" style="left:150px;top:300px"><div class="badge"><span data-draw><svg
+  class="lucide lucide-calculator"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" />
+</svg></span></div><h3>Calcul automatique</h3><p>Impayés, avances et cautions se mettent à jour à chaque versement.</p></div>
+    <div class="card" id="k2" style="left:600px;top:300px"><div class="badge"><span data-draw><svg
+  class="lucide lucide-receipt"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg></span></div><h3>Quittance PDF</h3><p>Un numéro par paiement, un PDF prêt à télécharger ou partager.</p></div>
+    <div class="card" id="k3" style="left:1050px;top:300px"><div class="badge"><span data-draw><svg
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h9" />
+  <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+</svg></span></div><h3>Signature unique</h3><p>Dessinée une fois, présente sur chaque document.</p></div>
+    <div class="card" id="k4" style="left:1500px;top:300px"><div class="badge"><span data-draw><svg
+  class="lucide lucide-share-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg></span></div><h3>Lien locataire</h3><p>Le locataire suit son historique et sa caution, sans appeler.</p></div>
+    <div class="abs chip" id="k5" style="left:330px;top:860px"><svg
+  class="lucide lucide-smartphone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg> Installable</div>
+    <div class="abs chip" id="k6" style="left:760px;top:860px"><svg
+  class="lucide lucide-wifi-off"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h.01" />
+  <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+  <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+  <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+  <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+  <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+  <path d="m2 2 20 20" />
+</svg> Hors ligne</div>
+    <div class="abs chip" id="k7" style="left:1190px;top:860px"><svg
+  class="lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg> Accès protégé par code</div>
+  </div>
+
+  <!-- S5 : démo réelle : fiche puis paiement -->
+  <div class="clip" id="scene5" data-start="21.4" data-duration="7" data-track-index="0">
+    <div class="grid"></div>
+    <div class="browser" id="s5a" style="left:260px;top:90px;width:1400px;height:900px">
+      <div class="bar"><i></i><i></i><i></i><b data-layout-ignore>Espace propriétaire · Fiche locataire</b></div>
+      <img src="assets/ui/10-fiche-locataire.png" style="width:1400px;height:854px;object-fit:cover;object-position:top" />
+    </div>
+    <div class="browser" id="s5b" style="left:260px;top:90px;width:1400px;height:900px;opacity:0">
+      <div class="bar"><i></i><i></i><i></i><b data-layout-ignore>Espace propriétaire · Versement enregistré</b></div>
+      <img src="assets/ui/11-paiement-enregistre.png" style="width:1400px;height:854px;object-fit:cover;object-position:top" />
+    </div>
+    <div class="ring" id="s5ring" style="left:1290px;top:990px;opacity:0"></div>
+    <div class="caption" id="s5c" style="left:120px;bottom:-10px;font-size:0"></div>
+  </div>
+
+  <!-- S6 : quittance PDF automatique -->
+  <div class="clip" id="scene6" data-start="28.4" data-duration="6" data-track-index="0">
+    <div class="grid"></div>
+    <div class="glow" style="width:700px;height:700px;background:#4c86ff;left:900px;top:100px;opacity:.3"></div>
+    <div class="abs" id="s6doc" style="left:230px;top:70px;width:560px;height:940px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.7)"><img src="assets/ui/quittance-exemple.png" style="width:560px;height:795px;display:block;object-fit:cover;object-position:top" /></div>
+    <div class="abs" style="left:880px;top:150px;font:800 74px/1.08 'Manrope';letter-spacing:-.04em;width:900px">Une quittance <span style="color:#7fb0ff">automatique</span>, signée, numérotée.</div>
+    <div class="label" id="s6l1" style="left:880px;top:430px"><svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg> Numéro QL-2026-0001</div>
+    <div class="label" id="s6l2" style="left:880px;top:530px"><svg
+  class="lucide lucide-calculator"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" />
+</svg> Situation calculée à la date du paiement</div>
+    <div class="label" id="s6l3" style="left:880px;top:630px"><svg
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h9" />
+  <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+</svg> Votre signature, ajoutée seule</div>
+    <div class="label" id="s6l4" style="left:880px;top:730px"><svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg> Téléchargement PDF en un geste</div>
+  </div>
+
+  <!-- S7 : espace locataire -->
+  <div class="clip" id="scene7" data-start="34.4" data-duration="5" data-track-index="0">
+    <div class="grid"></div>
+    <div class="browser" id="s7b" style="left:260px;top:90px;width:1400px;height:800px">
+      <div class="bar"><i></i><i></i><i></i><b data-layout-ignore>loyerfact.netlify.app/locataire/…</b></div>
+      <img src="assets/ui/13-espace-locataire.png" style="width:1400px;height:754px;object-fit:cover;object-position:top" />
+    </div>
+    <div class="caption" id="s7c" style="left:120px;bottom:40px;font-size:50px">Le locataire voit son historique, <span style="color:#7fb0ff">avec un lien personnel.</span></div>
+  </div>
+
+  <!-- S8 : mobile -->
+  <div class="clip" id="scene8" data-start="39.4" data-duration="3.6" data-track-index="0">
+    <div class="grid"></div>
+    <div class="phone" id="s8p" style="left:300px;top:90px"><div class="screen"><img src="assets/ui/14-mobile-landing.png" /></div></div>
+    <div class="abs" id="s8t" style="left:880px;top:300px;width:900px;font:800 90px/1.05 'Manrope';letter-spacing:-.04em">Installable sur votre téléphone.<span style="display:block;color:#7fb0ff;margin-top:20px;font-size:70px">Hors ligne, quand il faut.</span></div>
+  </div>
+
+  <!-- S9 : fin -->
+  <div class="clip" id="scene9" data-start="43" data-duration="4" data-track-index="0">
+    <div class="glow" style="width:900px;height:700px;background:#205be8;left:510px;top:190px;opacity:.5"></div>
+    <div class="grid"></div>
+    <div class="abs" id="s9m" style="left:884px;top:300px"><div class="mark"><span data-draw><svg
+  class="lucide lucide-receipt"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg></span></div></div>
+    <div class="abs" id="s9t" style="left:0;right:0;top:520px;text-align:center;font:800 110px/1 'Manrope';letter-spacing:-.05em">Vos loyers, <span style="color:#7fb0ff">signés.</span></div>
+    <div class="abs" id="s9s" style="left:0;right:0;top:700px;text-align:center;font:400 40px 'DM Sans';color:#b9cdf5">LoyerFact · Godomey, Bénin</div>
+  </div>
+
+</div>
+<script>
+// Tracés des icônes animées (dessin progressif) : longueurs calculées à partir de la géométrie réelle.
+document.querySelectorAll('[data-draw] svg, svg[data-draw]').forEach(svg => {
+  svg.querySelectorAll('path,rect,circle,line,polyline,polygon,ellipse').forEach(el => {
+    if (el.getTotalLength) { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L; el.dataset.len = L; }
+  });
+});
+const drawIcon = (tl, sel, t, d = 1.1) => {
+  document.querySelectorAll(sel + ' svg').forEach(svg => {
+    tl.to(svg.querySelectorAll('[data-len]'), { strokeDashoffset: 0, duration: d, ease: 'power2.inOut', stagger: 0.08 }, t);
+  });
+};
+const tl = gsap.timeline({ paused: true });
+const from = (sel, vars, t) => tl.from(sel, { opacity: 0, ...vars }, t);
+const fx = (sel, t, d = 0.8, y = 40) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: 'power3.out' }, t);
+const pop = (sel, t, d = 0.6) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.7)' }, t);
+const words = (sel, t, step = 0.12) => tl.fromTo(sel, { opacity: 0, y: 60, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', stagger: step }, t);
+
+// S1
+tl.set('#s1mark', { scale: 0.7 }, 0);
+tl.fromTo('#s1mark', { opacity: 0, scale: 0.5, rotate: -12 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.1);
+drawIcon(tl, '#s1mark', 0.4, 1.2);
+fx('#s1word', 1.0, 0.9, 30);
+fx('#s1tag', 1.9, 0.8, 20);
+
+
+// S2
+words('#s2a', 4.5, 0.0);
+tl.fromTo('#s2b', { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' }, 5.5);
+pop('#c1', 6.3); pop('#c2', 6.55); pop('#c3', 6.8);
+tl.fromTo('.chip svg', { scale: 0.6 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 6.6);
+
+// S3
+tl.fromTo('#s3b', { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out' }, 9.3);
+tl.fromTo('#s3b img', { scale: 1.12, transformOrigin: '50% 0%' }, { scale: 1.0, duration: 4.5, ease: 'power1.out' }, 9.3);
+fx('#s3c', 10.6, 0.8, 30);
+
+// S4
+const cards = ['#k1', '#k2', '#k3', '#k4'];
+cards.forEach((c, i) => {
+  tl.fromTo(c, { opacity: 0, y: 140, rotate: i % 2 ? 3 : -3 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: 'power3.out' }, 14.4 + i * 0.35);
+  drawIcon(tl, c + ' .badge', 15.0 + i * 0.35, 1.0);
+});
+pop('#k5', 17.2); pop('#k6', 17.45); pop('#k7', 17.7);
+
+// S5 : démo réelle
+tl.fromTo('#s5a', { opacity: 0, y: 80, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out' }, 21.5);
+tl.to('#s5a', { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 24.4);
+tl.fromTo('#s5b', { opacity: 0, y: 80, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out' }, 24.6);
+tl.fromTo('#s5ring', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 26.0);
+tl.to('#s5ring', { scale: 1.5, opacity: 0, duration: 0.9, ease: 'power1.out', repeat: 1 }, 26.5);
+
+// S6 : quittance
+tl.fromTo('#s6doc', { opacity: 0, x: -120, rotate: -2 }, { opacity: 1, x: 0, rotate: 0, duration: 1.1, ease: 'power3.out' }, 28.5);
+tl.fromTo('#s6doc img', { scale: 1.08, transformOrigin: '50% 0%' }, { scale: 1, duration: 5, ease: 'power1.out' }, 28.5);
+fx('#s6l1', 29.4, 0.6, 20);
+fx('#s6l2', 30.2, 0.6, 20);
+fx('#s6l3', 31.0, 0.6, 20);
+fx('#s6l4', 31.8, 0.6, 20);
+tl.fromTo('#s6doc', { boxShadow: '0 0 0 0 rgba(127,176,255,0)' }, { boxShadow: '0 0 0 10px rgba(127,176,255,.45)', duration: 0.6, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 33.2);
+
+// S7
+tl.fromTo('#s7b', { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out' }, 34.5);
+tl.fromTo('#s7b img', { scale: 1.1, transformOrigin: '50% 0%' }, { scale: 1, duration: 4.2, ease: 'power1.out' }, 34.5);
+fx('#s7c', 35.8, 0.8, 30);
+
+// S8
+tl.fromTo('#s8p', { opacity: 0, x: -140, rotate: -6 }, { opacity: 1, x: 0, rotate: 0, duration: 1.1, ease: 'power3.out' }, 39.5);
+fx('#s8t', 40.3, 0.9, 40);
+
+// S9
+tl.fromTo('#s9m', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'back.out(1.6)' }, 43.1);
+drawIcon(tl, '#s9m', 43.4, 1.0);
+fx('#s9t', 43.8, 0.9, 30);
+fx('#s9s', 44.6, 0.7, 20);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
